@@ -101,7 +101,9 @@ def get_profile():
     nc = make_ctd_file()
 
     # Return a profile object with all available chemicals in the CTD data
-    return ambient.Profile(nc, chem_names='all')
+    profile = ambient.Profile(nc, chem_names='all')
+    profile.close_nc()
+    return profile
 
 
 # ----------------------------------------------------------------------------

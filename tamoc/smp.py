@@ -77,7 +77,7 @@ def derivs_inner(z, y, yi, yo, particles, profile, p, neighbor):
     
     """
     # Set up the output from the fuction to have the right size and type
-    yp = np.zeros((yi.len, 1))
+    yp = np.zeros(yi.len)
     
     # Update the inner plume object with the corrent solution and compute
     # the inner plume shear entrainment coefficient
@@ -212,7 +212,7 @@ def derivs_outer(z, y, yi, yo, particles, profile, p, neighbor):
     
     """
     # Set up the output from the function to have the correct size and type
-    yp = np.zeros((yo.len,1))
+    yp = np.zeros(yo.len)
     
     # Update the inner plume object at the current depth and the inner plume
     # shear entrainment coefficient
