@@ -303,7 +303,7 @@ def check_net_numpy(net_ds, num_ds):
         for name in ['temperature', 'salinity', 'pressure']:
             assert_allclose(num_ds.get_values(depth, name),
                             net_ds.get_values(depth, name), rtol=1e-12,
-                            atol=0.)
+                            atol=0., equal_nan=False)
 
     # Test the append() method by inserting the temperature data as a new
     # profile, this time in degrees celsius using the variable name temp
