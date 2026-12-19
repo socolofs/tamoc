@@ -81,4 +81,5 @@ build_wheel = {cmd = "python -m build ./", default-environment = "build312"}
 # no-deps because force-reinstall re-installs ALL packages.
 install = { cmd = "pip install --no-deps --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  tamoc", depends-on = ["build_wheel"]}
 
-test = { cmd = "pytest tamoc/test/", depends-on = ["install"]}
+# Use the installed wheel, including the generated config and compiled extensions.
+test = { cmd = "python -I -m pytest --pyargs tamoc.test", depends-on = ["install"]}
