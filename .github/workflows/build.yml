@@ -4,7 +4,7 @@
 
 name: Building TAMOC
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
 
@@ -29,5 +29,5 @@ jobs:
 #        manifest-path: pixi.toml
         environments: ${{ matrix.environment }}
 
-    - name: Run Tests
+    - name: Build wheel
       run: pixi run -e ${{ matrix.environment }} build_wheel

@@ -83,3 +83,8 @@ install = { cmd = "pip install --no-deps --root-user-action=ignore --force-reins
 
 # Use the installed wheel, including the generated config and compiled extensions.
 test = { cmd = "python -I -m pytest --pyargs tamoc.test", depends-on = ["install"]}
+
+# Nested build environments on Windows cannot load Pixi's SSL and ctypes DLLs.
+# Use the compiler, NumPy and Meson already provided by the Pixi build feature.
+[target.win-64.tasks]
+build_wheel = { cmd = "python -m build --no-isolation ./", default-environment = "build312" }
