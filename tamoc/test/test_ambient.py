@@ -17,6 +17,7 @@ import os
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 from numpy.testing import assert_approx_equal
+from numpy.testing import assert_allclose
 from scipy.interpolate import interp1d
 from datetime import datetime
 from netCDF4 import Dataset, date2num, num2date
@@ -218,7 +219,7 @@ def get_profile_obj(nc, chem_names, chem_units):
         cp = np.zeros(prf.nchems)
         for i in range(prf.nchems):
             c[i] = prf.nc.variables[chem_names[i]][nz]
-            cp[i] = prf.get_values(z, chem_names[i])
+            cp[i] = prf.get_values(z, chem_names[i]).item()
             assert np.abs((cp[i] - c[i]) / c[i]) <= prf.err
 
     # Test the append() method by inserting the temperature data as a new
@@ -296,13 +297,13 @@ def check_net_numpy(net_ds, num_ds):
 
     # Next, check that the variables returned by the get_values function are
     # the variables we expect
+    # (compare to round-off: the two profiles are built along different
+    # code paths and can differ in the last bit)
     for depth in z:
-        assert num_ds.get_values(depth, 'temperature') == \
-               net_ds.get_values(depth, 'temperature')
-        assert num_ds.get_values(depth, 'salinity') == \
-               net_ds.get_values(depth, 'salinity')
-        assert num_ds.get_values(depth, 'pressure') == \
-               net_ds.get_values(depth, 'pressure')
+        for name in ['temperature', 'salinity', 'pressure']:
+            assert_allclose(num_ds.get_values(depth, name),
+                            net_ds.get_values(depth, name), rtol=1e-12,
+                            atol=0., equal_nan=False)
 
     # Test the append() method by inserting the temperature data as a new
     # profile, this time in degrees celsius using the variable name temp

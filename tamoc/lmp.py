@@ -134,7 +134,7 @@ def derivs(t, q, q0_local, q1_local, profile, p, particles):
                 # Biodegradation for insoluble particles
                 dm_pb = -particles[i].k_bio * particles[i].m * \
                     particles[i].nbe * dtp_dt[i]
-                qp[idx] = dm_pb
+                qp[idx:idx+1] = dm_pb
                 idx += 1
             
             # Update the total mass dissolved

@@ -364,7 +364,7 @@ class BaseProfile(object):
         
         # Find the optimum values of salinity
         from scipy.optimize import fsolve
-        S = fsolve(residual, S)
+        S = fsolve(residual, S)[0]
         
         # Create the extended profile
         names = list(self.interp_ds.keys())

@@ -909,7 +909,7 @@ def calculate_path(profile, particle, p, y0, delta_t, base_point=None,
                 )
             else:
                 location = r.y[2]
-            Ta = profile.get_values(location, 'temperature')
+            Ta = profile.get_values(location, 'temperature')[0]
             r.y[-1] = np.sum(r.y[3:-1]) * particle.cp * Ta
         for i in range(len(r.y[3:-1])):
             if r.y[i+3] < 0.:

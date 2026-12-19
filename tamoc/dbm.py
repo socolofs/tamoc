@@ -2176,7 +2176,7 @@ class InsolubleParticle(object):
         de : diameter of the fluid particle (m)
         
         """
-        return (6.0 * m / (np.pi * self.density(T, P, Sa, Ta)))**(1.0/3.0)
+        return (6.0 * np.sum(m) / (np.pi * self.density(T, P, Sa, Ta)))**(1.0/3.0)
     
     def particle_shape(self, m, T, P, Sa, Ta):
         """
