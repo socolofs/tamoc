@@ -1,6 +1,6 @@
 name: Pixi Tests
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
 
@@ -25,5 +25,29 @@ jobs:
 #        manifest-path: pixi.toml
         environments: ${{ matrix.environment }}
 
+    - name: Report numerical dependencies
+      run: pixi run -e ${{ matrix.environment }} python -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
+
     - name: Run Tests
       run: pixi run -e ${{ matrix.environment }} test
+
+  numpy:
+    name: NumPy ${{ matrix.numpy }} on Python 3.12
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        numpy: ["2.3.5", "2.4.6", "2.5.5"]
+    steps:
+    - uses: actions/checkout@v7
+    - uses: prefix-dev/setup-pixi@v0.10.0
+      with:
+        environments: test312
+    - name: Install TAMOC and test with the selected NumPy runtime
+      run: |
+        pixi run -e test312 install
+        pixi run -e test312 python -m venv --system-site-packages "$RUNNER_TEMP/runtime"
+        runtime="$RUNNER_TEMP/runtime/bin/python"
+        "$runtime" -m pip install --only-binary=:all: --no-deps "numpy==${{ matrix.numpy }}"
+        "$runtime" -I -c "import numpy, scipy; print(numpy.__version__, scipy.__version__); assert numpy.__version__ == '${{ matrix.numpy }}'"
+        "$runtime" -I -m pytest --pyargs tamoc.test

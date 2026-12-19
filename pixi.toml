@@ -81,4 +81,11 @@ build_wheel = {cmd = "python -m build ./", default-environment = "build312"}
 # no-deps because force-reinstall re-installs ALL packages.
 install = { cmd = "pip install --no-deps --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  tamoc", depends-on = ["build_wheel"]}
 
-test = { cmd = "pytest tamoc/test/", depends-on = ["install"]}
+# Use the installed wheel, including the generated config and compiled extensions.
+test = { cmd = "python -I -m pytest --pyargs tamoc.test", depends-on = ["install"]}
+
+# Nested build environments on Windows cannot load Pixi's SSL and ctypes DLLs.
+# Use the compiler, NumPy and Meson already provided by the Pixi build feature.
+# Flang injects -Wl,-defaultlib into LDFLAGS, which MSVC rejects (D8021).
+[target.win-64.tasks]
+build_wheel = { cmd = "python -m build --no-isolation ./", env = { LDFLAGS = "" }, default-environment = "build312" }
